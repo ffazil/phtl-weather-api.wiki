@@ -1,7 +1,8 @@
-Existing code in the android app to integrate with openweathermap API directly. 
+
 
 We will be using two separate APIs, first current weather data gives current temperature and type of weather. The second forecast API will give max and min temperature for the day. 
-Forecast:
+
+## Forecast:
 Forecast needs to be fetched once a day, ideally before 6am. 
 
 Link:
@@ -20,4 +21,7 @@ Results:
 "list":
 [{"dt":1547229600,"temp":{"day":50.95,"min":47.08,"max":52.65,"night":47.08,"eve":50.59,"morn":50.95},"pressure":1014.54,"humidity":67,"weather":[{"id":501,"main":"Rain","description":"moderate rain","icon":"10d"}],"speed":15.01,"deg":144,"clouds":80,"rain":6.7},
 {"dt":1547316000,"temp":{"day":48.18,"min":38.34,"max":54.21,"night":38.34,"eve":46.35,"morn":54.21},"pressure":1009.69,"humidity":87,"weather":[{"id":500,"main":"Rain","description":"light rain","icon":"10d"}],"speed":22.66,"deg":273,"clouds":24,"rain":1.11}]}```
+
+The result gives min and max temp for 2 days (today and tomorrow). The dt filed gives the time in epoch seconds at 12pm (noon) for these 2 days. First a decision has to be made to select between 2 days based on the time at the location. Openweathermap gives yesterday noon time here till today noon is passed
+Once day is decided, min and max temperatures are extracted. 
 
