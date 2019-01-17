@@ -1,0 +1,1 @@
+The connected app will request weather information for its local lat-long location once every 2 hours. The web application replies with the weather information for this location based on its internal data or through a new weather request from openweathermap. 
